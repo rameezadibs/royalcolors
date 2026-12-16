@@ -129,8 +129,6 @@ export const FullScreenNavOverlay: React.FC<FullScreenNavOverlayProps> = ({
                         onFocus={() => setHoveredNav(item.id)}
                         onClick={(e) => {
                           e.preventDefault();
-                          onClose();
-                          onNavigate(item.id as NavSectionId);
                         }}
                         className="group flex items-baseline gap-4 py-1 font-[family-name:var(--font-space-grotesk)] text-4xl font-semibold tracking-[-0.03em] text-[#FAFAF8]/85 transition-colors hover:text-[#FAFAF8] sm:text-5xl lg:text-[54px]"
                       >
@@ -164,8 +162,6 @@ export const FullScreenNavOverlay: React.FC<FullScreenNavOverlayProps> = ({
                     href={service.href}
                     onClick={(e) => {
                       e.preventDefault();
-                      onClose();
-                      onInspectService(service, idx);
                     }}
                     className="group flex items-center justify-between rounded-xl border border-[#FAFAF8]/12 bg-[#FAFAF8]/[0.03] px-3.5 py-2.5 transition-colors hover:border-[#FAFAF8]/40 hover:bg-[#FAFAF8]/[0.08]"
                   >
