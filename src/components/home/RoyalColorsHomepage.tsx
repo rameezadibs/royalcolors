@@ -105,22 +105,6 @@ export const RoyalColorsHomepage: React.FC = () => {
           className="hero-copy flex w-full flex-col justify-between gap-5 px-5 pt-4 pb-4 sm:px-8 lg:justify-center lg:gap-6 lg:py-3 lg:pl-12 lg:pr-6 xl:gap-8 xl:pl-16 xl:pr-8"
         >
           <div className="space-y-4 xl:space-y-5">
-            {/* Eyebrow */}
-            <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={staggerTransition(0.04)}
-              className="inline-flex items-center gap-2.5 rounded-full border border-[#121212]/10 bg-white/75 px-3 py-1 backdrop-blur-xs"
-            >
-              <span
-                className="inline-block h-2 w-2 rounded-full transition-colors duration-500"
-                style={{ backgroundColor: activeService.accent }}
-              />
-              <p className="font-[family-name:var(--font-space-grotesk)] text-[10.5px] font-semibold tracking-[0.18em] text-[#121212]/75 uppercase sm:text-[11px]">
-                CREATIVE DESIGN · PRINT · BRAND EXPERIENCES
-              </p>
-            </motion.div>
-
             {/* Editorial Oversized H1 */}
             <motion.h1
               initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
@@ -185,10 +169,12 @@ export const RoyalColorsHomepage: React.FC = () => {
                     preselectedService: activeService.title,
                   })
                 }
-                className="group inline-flex items-center gap-2 rounded-full border border-[#121212]/16 bg-white/80 px-5 py-3 font-[family-name:var(--font-space-grotesk)] text-xs font-semibold tracking-[0.06em] text-[#121212] uppercase backdrop-blur-xs transition-colors hover:border-[#121212] hover:bg-white sm:text-[13px]"
+                className="group inline-flex items-center gap-3 rounded-full bg-[#121212] py-2 pl-5 pr-2 font-[family-name:var(--font-space-grotesk)] text-xs font-semibold tracking-[0.06em] text-[#FAFAF8] uppercase shadow-[0_12px_28px_rgba(18,18,18,0.16)] transition-colors hover:bg-[#1F1F23] sm:text-[13px]"
               >
                 <span>Let&apos;s Create Something</span>
-                <ArrowUpRight className="h-4 w-4 text-[#121212]/65 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#121212]" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FAFAF8] text-[#121212] transition-transform duration-300 group-hover:scale-105">
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </span>
               </MagneticButton>
             </motion.div>
           </div>

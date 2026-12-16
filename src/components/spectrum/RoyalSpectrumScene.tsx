@@ -163,10 +163,10 @@ const RoyalSpectrumObject: React.FC<RoyalSpectrumSceneProps> = ({
         if (Math.abs(state.target - state.angle) < 0.001) {
           state.angle = state.target;
           state.target = null;
-          state.idle = 6;
         }
-      } else if (state.idle > 0) state.idle = Math.max(0, state.idle - delta);
-      else if (!isPaused && !prefersReducedMotion) state.angle -= AUTO_SPEED * delta;
+      } else if (!isPaused && !prefersReducedMotion) {
+        state.angle -= AUTO_SPEED * delta;
+      }
     }
     if (totemRef.current) totemRef.current.rotation.y = state.angle;
     const front = THREE.MathUtils.euclideanModulo(Math.round(-state.angle / STEP_ANGLE), FACE_COUNT);
