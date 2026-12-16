@@ -32,6 +32,11 @@ export const FullScreenNavOverlay: React.FC<FullScreenNavOverlayProps> = ({
 
   useEffect(() => {
     if (!isOpen) return;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+
     closeBtnRef.current?.focus();
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -39,7 +44,11 @@ export const FullScreenNavOverlay: React.FC<FullScreenNavOverlayProps> = ({
       }
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [isOpen, onClose]);
 
   const activeAccent = NAV_ACCENTS[hoveredNav] ?? "#F5D83D";
@@ -56,7 +65,7 @@ export const FullScreenNavOverlay: React.FC<FullScreenNavOverlayProps> = ({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-[#121212] text-[#FAFAF8]"
+          className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-[#121212] text-[#FAFAF8] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {/* Subtle top colour line inspired by the original logo */}
           <div

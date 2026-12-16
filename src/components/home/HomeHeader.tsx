@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { COMPANY_INFO, NAV_LINKS } from "@/data/services";
+import { COMPANY_INFO } from "@/data/services";
 
 export type NavSectionId = "home" | "about" | "services" | "portfolio" | "contact";
 
@@ -41,28 +41,8 @@ export const HomeHeader: React.FC<HomeHeaderProps> = ({
         />
       </a>
 
-      {/* Right Minimal Navigation + Sleek Menu Trigger */}
-      <div className="flex items-center gap-6 lg:gap-8">
-        <nav aria-label="Primary navigation" className="hidden items-center gap-6 md:flex">
-          {NAV_LINKS.map((item) => (
-            <a
-              key={item.id}
-              href={item.href}
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate(item.id as NavSectionId);
-              }}
-              className="group relative py-1 font-[family-name:var(--font-space-grotesk)] text-[13px] font-medium tracking-[0.02em] text-[#121212]/72 transition-colors hover:text-[#121212]"
-            >
-              {item.label}
-              <span
-                className="absolute bottom-0 left-0 h-[1.5px] w-0 rounded-full transition-all duration-300 group-hover:w-full"
-                style={{ backgroundColor: activeAccent }}
-              />
-            </a>
-          ))}
-        </nav>
-
+      {/* Right Sleek Menu Trigger */}
+      <div className="flex items-center">
         <button
           type="button"
           onClick={onToggleMenu}
