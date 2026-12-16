@@ -64,8 +64,8 @@ export const FullScreenNavOverlay: React.FC<FullScreenNavOverlayProps> = ({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-[#121212] text-[#FAFAF8] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          transition={{ duration: 0.15, ease: "easeOut" }}
+          className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-[#121212] text-[#FAFAF8] will-change-[opacity] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {/* Subtle top colour line inspired by the original logo */}
           <div
@@ -75,11 +75,13 @@ export const FullScreenNavOverlay: React.FC<FullScreenNavOverlayProps> = ({
             }}
           />
 
-          {/* Subtle ambient glow shifted by hovered nav item */}
+          {/* Lightweight radial gradient glow (no expensive GPU blur on mobile) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-24 top-1/4 h-[380px] w-[380px] rounded-full opacity-15 blur-[130px] transition-colors duration-500"
-            style={{ backgroundColor: activeAccent }}
+            className="pointer-events-none absolute -right-24 top-1/4 h-[380px] w-[380px] rounded-full opacity-20"
+            style={{
+              background: `radial-gradient(circle, ${activeAccent} 0%, transparent 70%)`,
+            }}
           />
 
           {/* Top Bar */}
@@ -117,12 +119,7 @@ export const FullScreenNavOverlay: React.FC<FullScreenNavOverlayProps> = ({
                 {NAV_LINKS.map((item, idx) => {
                   const accent = NAV_ACCENTS[item.id] ?? "#F5D83D";
                   return (
-                    <motion.li
-                      key={item.id}
-                      initial={{ opacity: 0, y: 16 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.05 + idx * 0.04, duration: 0.35 }}
-                    >
+                    <li key={item.id}>
                       <a
                         href={item.href}
                         onMouseEnter={() => setHoveredNav(item.id)}
@@ -144,7 +141,7 @@ export const FullScreenNavOverlay: React.FC<FullScreenNavOverlayProps> = ({
                         </span>
                         <ArrowUpRight className="h-6 w-6 opacity-0 transition-all duration-200 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:opacity-100" />
                       </a>
-                    </motion.li>
+                    </li>
                   );
                 })}
               </ul>
