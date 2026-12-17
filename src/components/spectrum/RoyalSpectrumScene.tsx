@@ -395,6 +395,8 @@ export const RoyalSpectrumScene: React.FC<RoyalSpectrumSceneProps> = ({
 
         <ContactShadows
           position={[0, -1.16, 0]}
+          frames={1}
+          resolution={256}
           opacity={0.32}
           scale={5.4}
           blur={2.2}

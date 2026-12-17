@@ -28,7 +28,7 @@ interface RoyalSpectrumShowcaseProps {
   onInspectService: (service: RoyalService) => void;
 }
 
-export const RoyalSpectrumShowcase: React.FC<RoyalSpectrumShowcaseProps> = ({
+export const RoyalSpectrumShowcase: React.FC<RoyalSpectrumShowcaseProps> = React.memo(({
   activeIndex,
   selectedIndex,
   targetRequestVersion,
@@ -163,4 +163,6 @@ export const RoyalSpectrumShowcase: React.FC<RoyalSpectrumShowcaseProps> = ({
       </div>
     </div>
   );
-};
+});
+
+RoyalSpectrumShowcase.displayName = "RoyalSpectrumShowcase";
