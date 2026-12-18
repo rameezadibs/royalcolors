@@ -13,12 +13,14 @@ import { DrawerMode, HomepageDrawer } from "./HomepageDrawer";
 import { SignatureBottomBar } from "./SignatureBottomBar";
 import { FloatingWhatsAppButton } from "./FloatingWhatsAppButton";
 import { RoyalSpectrumShowcase } from "../spectrum/RoyalSpectrumShowcase";
+import { MobileBottomNav } from "../mobile/MobileBottomNav";
 
 export const RoyalColorsHomepage: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [targetRequestVersion, setTargetRequestVersion] = useState(0);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isMobileSheetOpen, setIsMobileSheetOpen] = useState(false);
   const [drawerMode, setDrawerMode] = useState<DrawerMode>(null);
 
   const prefersReducedMotion = useSyncExternalStore(
@@ -84,7 +86,7 @@ export const RoyalColorsHomepage: React.FC = () => {
   return (
     <div
       id="top"
-      className="homepage-shell relative min-h-dvh w-full bg-[#FAFAF8] text-[#121212]"
+      className="homepage-shell relative min-h-dvh w-full bg-[#FAFAF8] pb-[calc(96px+env(safe-area-inset-bottom))] text-[#121212] md:pb-0"
     >
       {/* Dynamic Studio Background */}
       <StudioBackground activeService={activeService} />
@@ -196,6 +198,7 @@ export const RoyalColorsHomepage: React.FC = () => {
 
         {/* Right Interactive 3D Showcase (~48%) */}
         <section
+          id="royal-spectrum-stage"
           aria-label="THE ROYAL SPECTRUM Interactive 360-degree 3D Service Showcase"
           className="spectrum-column relative px-4 lg:px-6"
         >
@@ -222,7 +225,16 @@ export const RoyalColorsHomepage: React.FC = () => {
       />
 
       {/* Tasteful Floating WhatsApp CTA */}
-      <FloatingWhatsAppButton />
+      <FloatingWhatsAppButton hideOnMobile={isMobileSheetOpen} />
+
+      {/* Mobile-Only Floating Bottom Navigation & Service Bottom Sheets */}
+      <MobileBottomNav
+        activeServiceIndex={activeIndex}
+        prefersReducedMotion={prefersReducedMotion}
+        onSelectService={handleSelectService}
+        onGoHome={() => handleNavigate("home")}
+        onSheetOpenChange={setIsMobileSheetOpen}
+      />
 
       {/* Full-Screen Animated Menu Overlay */}
       <FullScreenNavOverlay

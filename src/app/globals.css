@@ -80,3 +80,8 @@ body {
   background-color: #121212;
   color: #fafaf8;
 }
+
+/* Prevent 1-frame intro flash on same-session reloads */
+html[data-rc-intro="skip"] .rc-intro-root {
+  display: none !important;
+}

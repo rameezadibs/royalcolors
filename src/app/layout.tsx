@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Manrope } from "next/font/google";
 import { COMPANY_INFO, ROYAL_SERVICES } from "@/data/services";
+import { BrandIntro } from "@/components/intro/BrandIntro";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -147,8 +148,18 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${spaceGrotesk.variable} ${manrope.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        <link rel="preload" as="image" href="/logo.png" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{if(sessionStorage.getItem('rc_intro_seen')==='1'){document.documentElement.dataset.rcIntro='skip';}}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body className="min-h-dvh bg-[#FAFAF8] text-[#121212] antialiased selection:bg-[#121212] selection:text-[#FAFAF8]">
+        <BrandIntro />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

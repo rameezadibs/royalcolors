@@ -60,7 +60,7 @@ export const FullScreenNavOverlay: React.FC<FullScreenNavOverlayProps> = ({
       aria-modal="true"
       aria-hidden={!isOpen}
       aria-label="Royal Colors full-screen navigation"
-      className={`fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-[#121212] text-[#FAFAF8] transition-opacity duration-150 ease-out [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+      className={`fixed inset-0 z-[60] flex flex-col justify-between overflow-y-auto bg-[#121212] text-[#FAFAF8] transition-opacity duration-150 ease-out [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
         isOpen
           ? "pointer-events-auto visible opacity-100"
           : "pointer-events-none invisible opacity-0"
