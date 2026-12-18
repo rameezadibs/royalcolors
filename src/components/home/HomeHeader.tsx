@@ -41,7 +41,7 @@ export const HomeHeader: React.FC<HomeHeaderProps> = ({
         />
       </a>
 
-      {/* Right Sleek Menu Trigger */}
+      {/* Right 3-Line Menu Trigger */}
       <div className="flex items-center">
         <button
           type="button"
@@ -49,22 +49,22 @@ export const HomeHeader: React.FC<HomeHeaderProps> = ({
           aria-expanded={isMenuOpen}
           aria-controls="fullscreen-studio-menu"
           aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="group inline-flex items-center gap-2.5 rounded-full border border-[#121212]/15 bg-white/85 px-4 py-2 text-[11px] font-semibold tracking-[0.14em] text-[#121212] uppercase shadow-[0_2px_10px_rgba(18,18,18,0.04)] transition-all duration-300 hover:border-[#121212] hover:bg-[#121212] hover:text-[#FAFAF8]"
+          className="group inline-flex h-11 w-11 items-center justify-center rounded-full text-[#121212] transition-opacity duration-200 hover:opacity-70"
         >
-          <span
-            className="h-1.5 w-1.5 rounded-full transition-colors duration-300"
-            style={{ backgroundColor: activeAccent }}
-          />
-          <span className="hidden sm:inline">Menu</span>
-          <span className="flex flex-col items-end gap-[4px]">
+          <span className="flex flex-col items-center justify-center gap-[5px]">
             <span
-              className={`block h-[1.5px] w-4 bg-current transition-transform duration-300 ${
-                isMenuOpen ? "translate-y-[2.75px] rotate-45" : ""
+              className={`block h-[2px] w-6 rounded-full bg-current transition-transform duration-300 ${
+                isMenuOpen ? "translate-y-[7px] rotate-45" : ""
               }`}
             />
             <span
-              className={`block h-[1.5px] bg-current transition-all duration-300 ${
-                isMenuOpen ? "w-4 -translate-y-[2.75px] -rotate-45" : "w-2.5 group-hover:w-4"
+              className={`block h-[2px] w-6 rounded-full bg-current transition-opacity duration-200 ${
+                isMenuOpen ? "opacity-0" : "opacity-100"
+              }`}
+            />
+            <span
+              className={`block h-[2px] w-6 rounded-full bg-current transition-transform duration-300 ${
+                isMenuOpen ? "-translate-y-[7px] -rotate-45" : ""
               }`}
             />
           </span>

@@ -4,6 +4,10 @@ import React from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { RoyalService, ROYAL_SERVICES } from "@/data/services";
+import {
+  FALLBACK_SERVICE_ICON,
+  SERVICE_ICON_MAP,
+} from "@/data/mobileNavigationConfig";
 
 interface ServiceSelectorProps {
   activeIndex: number;
@@ -18,37 +22,52 @@ export const ServiceSelector: React.FC<ServiceSelectorProps> = ({
   onSelectService,
   onInspectService,
 }) => {
+  const activeService = ROYAL_SERVICES[activeIndex] ?? ROYAL_SERVICES[0];
+
   return (
     <div className="w-full" aria-label="Royal Colors eight core service categories">
-      <div className="mb-2.5 flex items-center justify-between">
-        <span className="font-[family-name:var(--font-space-grotesk)] text-[10px] font-semibold tracking-[0.18em] text-[#121212]/50 uppercase">
-          Core Capabilities · Hover or Select to Rotate
-        </span>
-        <span className="hidden text-[10px] font-semibold tracking-[0.14em] text-[#121212]/45 uppercase sm:inline">
-          01 — 08
+      {/* Editorial Section Header */}
+      <div className="mb-3 flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <span
+            className="h-2 w-2 rounded-full transition-colors duration-300"
+            style={{ backgroundColor: activeService.accent }}
+          />
+          <span className="font-[family-name:var(--font-space-grotesk)] text-[11px] font-semibold tracking-[0.2em] text-[#121212]/70 uppercase">
+            Core Capabilities
+          </span>
+        </div>
+
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#121212]/10 bg-[#FFFFFF] px-2.5 py-0.5 font-[family-name:var(--font-space-grotesk)] text-[10px] font-semibold tracking-[0.14em] text-[#121212]/65 uppercase">
+          <span>{activeService.index}</span>
+          <span className="text-[#121212]/30">/</span>
+          <span>08</span>
         </span>
       </div>
 
-      {/* Sleek fluid editorial capsule index — zero cramped truncation */}
-      <div className="flex flex-wrap gap-1.5 sm:gap-2">
+      {/* 8 Tactile Capability Tiles */}
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-2.5">
         {ROYAL_SERVICES.map((service, idx) => {
           const isActive = idx === activeIndex;
+          const Icon = SERVICE_ICON_MAP[service.id] ?? FALLBACK_SERVICE_ICON;
 
           return (
             <div
               key={service.id}
               onMouseEnter={() => onSelectService(idx)}
-              className={`group relative inline-flex items-center rounded-full transition-colors duration-200 ${
+              className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border transition-all duration-200 ${
                 isActive
-                  ? "text-[#FAFAF8]"
-                  : "border border-[#121212]/10 bg-white/75 text-[#121212]/80 hover:border-[#121212]/30 hover:bg-white hover:text-[#121212]"
+                  ? "border-[#121212] bg-[#121212] text-[#FAFAF8] shadow-[0_12px_28px_rgba(18,18,18,0.16)]"
+                  : "border-[#121212]/10 bg-[#FFFFFF]/90 text-[#121212] shadow-[0_2px_10px_rgba(18,18,18,0.03)] hover:-translate-y-0.5 hover:border-[#121212]/30 hover:bg-[#FFFFFF] hover:shadow-[0_10px_24px_rgba(18,18,18,0.08)]"
               }`}
             >
+              {/* Animated Top Accent Bar */}
               {isActive && (
                 <motion.span
-                  layoutId={prefersReducedMotion ? undefined : "activeServiceCapsule"}
-                  transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                  className="absolute inset-0 rounded-full bg-[#121212] shadow-[0_6px_18px_rgba(18,18,18,0.16)]"
+                  layoutId={prefersReducedMotion ? undefined : "activeServiceBar"}
+                  transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                  className="absolute inset-x-0 top-0 h-[3px]"
+                  style={{ backgroundColor: service.accent }}
                 />
               )}
 
@@ -56,43 +75,57 @@ export const ServiceSelector: React.FC<ServiceSelectorProps> = ({
                 type="button"
                 onClick={() => onSelectService(idx)}
                 aria-pressed={isActive}
-                className="relative z-10 inline-flex items-center gap-2 py-1.5 pl-3 pr-2 text-left sm:py-[7px] sm:pl-3.5"
+                className="flex h-full w-full flex-col justify-between gap-2.5 p-3 text-left"
               >
-                <span
-                  className="h-2 w-2 shrink-0 rounded-full transition-transform duration-200 group-hover:scale-125"
-                  style={{ backgroundColor: service.accent }}
-                />
-                <span
-                  className={`font-[family-name:var(--font-space-grotesk)] text-[10px] font-semibold tracking-[0.06em] ${
-                    isActive ? "text-[#FAFAF8]/60" : "text-[#121212]/42"
-                  }`}
-                >
-                  {service.index}
-                </span>
-                <span className="font-[family-name:var(--font-space-grotesk)] text-[11.5px] font-medium tracking-[-0.01em] whitespace-nowrap xl:text-xs">
-                  {service.title}
-                </span>
-              </button>
+                <div className="flex w-full items-center justify-between gap-2">
+                  <span
+                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border transition-colors ${
+                      isActive
+                        ? "border-[#FAFAF8]/15 bg-[#FAFAF8]/10"
+                        : "border-[#121212]/10 bg-[#FAFAF8]"
+                    }`}
+                  >
+                    <Icon
+                      className="h-3.5 w-3.5 transition-transform duration-200 group-hover:scale-110"
+                      strokeWidth={1.9}
+                      style={{ color: service.accent }}
+                    />
+                  </span>
 
-              {/* Dedicated future service route preview link */}
-              <a
-                href={service.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  onSelectService(idx);
-                  onInspectService(service);
-                }}
-                aria-label={`Inspect ${service.title} details`}
-                title={`View ${service.title}`}
-                className={`relative z-10 mr-1.5 inline-flex h-5 w-5 items-center justify-center rounded-full transition-colors ${
-                  isActive
-                    ? "bg-[#FAFAF8]/15 text-[#FAFAF8] hover:bg-[#FAFAF8]/25"
-                    : "text-[#121212]/35 hover:bg-[#121212]/8 hover:text-[#121212]"
-                }`}
-              >
-                <ArrowUpRight className="h-3 w-3" />
-              </a>
+                  <span
+                    className={`font-[family-name:var(--font-space-grotesk)] text-[10px] font-semibold tracking-[0.12em] ${
+                      isActive ? "text-[#FAFAF8]/55" : "text-[#121212]/40"
+                    }`}
+                  >
+                    {service.index}
+                  </span>
+                </div>
+
+                <div className="flex items-end justify-between gap-1.5">
+                  <span className="font-[family-name:var(--font-space-grotesk)] text-[11.5px] font-semibold leading-snug tracking-[-0.01em] xl:text-[12px]">
+                    {service.title}
+                  </span>
+
+                  <a
+                    href={service.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      onSelectService(idx);
+                      onInspectService(service);
+                    }}
+                    aria-label={`Inspect ${service.title} details`}
+                    title={`View ${service.title}`}
+                    className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full transition-colors ${
+                      isActive
+                        ? "bg-[#FAFAF8]/15 text-[#FAFAF8] hover:bg-[#FAFAF8]/25"
+                        : "text-[#121212]/35 hover:bg-[#121212]/8 hover:text-[#121212]"
+                    }`}
+                  >
+                    <ArrowUpRight className="h-3 w-3" />
+                  </a>
+                </div>
+              </button>
             </div>
           );
         })}

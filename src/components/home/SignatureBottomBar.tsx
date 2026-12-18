@@ -60,8 +60,8 @@ export const SignatureBottomBar: React.FC<SignatureBottomBarProps> = ({
           </button>
         </div>
 
-        {/* Clearance on the right for the floating WhatsApp CTA */}
-        <p className="pr-14 text-[11px] font-medium text-[#121212]/55 sm:pr-32">
+        {/* Clearance on the right for floating Company Profile + WhatsApp buttons */}
+        <p className="pr-14 text-[11px] font-medium text-[#121212]/55 md:pr-36">
           {COMPANY_INFO.copyright}
         </p>
       </div>

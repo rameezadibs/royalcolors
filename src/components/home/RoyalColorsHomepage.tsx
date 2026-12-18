@@ -1,18 +1,19 @@
 "use client";
 
 import React, { useCallback, useState, useSyncExternalStore } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { ROYAL_SERVICES, RoyalService } from "@/data/services";
 import { StudioBackground } from "./StudioBackground";
 import { HomeHeader, NavSectionId } from "./HomeHeader";
+import { AnimatedHeroHeadline } from "./AnimatedHeroHeadline";
 import { ServiceSelector } from "./ServiceSelector";
 import { MagneticButton } from "./MagneticButton";
 import { FullScreenNavOverlay } from "./FullScreenNavOverlay";
 import { DrawerMode, HomepageDrawer } from "./HomepageDrawer";
 import { SignatureBottomBar } from "./SignatureBottomBar";
 import { FloatingWhatsAppButton } from "./FloatingWhatsAppButton";
-import { RoyalSpectrumShowcase } from "../spectrum/RoyalSpectrumShowcase";
 import { MobileBottomNav } from "../mobile/MobileBottomNav";
 
 export const RoyalColorsHomepage: React.FC = () => {
@@ -107,41 +108,7 @@ export const RoyalColorsHomepage: React.FC = () => {
           className="hero-copy flex w-full flex-col justify-between gap-5 px-5 pt-4 pb-4 sm:px-8 lg:justify-center lg:gap-6 lg:py-3 lg:pl-12 lg:pr-6 xl:gap-8 xl:pl-16 xl:pr-8"
         >
           <div className="space-y-4 xl:space-y-5">
-            {/* Editorial Oversized H1 */}
-            <motion.h1
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={staggerTransition(0.12)}
-              className="font-[family-name:var(--font-space-grotesk)] text-[clamp(2.5rem,4.7vw,4.7rem)] font-bold leading-[0.94] tracking-[-0.04em] text-[#121212]"
-            >
-              <span className="block">
-                Ideas in{" "}
-                <span className="relative inline-block">
-                  <span>Colour.</span>
-                  <span
-                    aria-hidden="true"
-                    className="absolute -bottom-1 left-0 h-[3px] w-full rounded-full transition-colors duration-500"
-                    style={{ backgroundColor: activeService.accent }}
-                  />
-                </span>
-              </span>
-              <span className="mt-1.5 block text-[#121212]/90">
-                Impact in Reality.
-              </span>
-            </motion.h1>
-
-            {/* Supporting Description */}
-            <motion.p
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={staggerTransition(0.2)}
-              className="max-w-[52ch] text-[13.5px] leading-[1.65] text-[#121212]/72 sm:text-[14.5px] xl:text-[15.5px]"
-            >
-              Royal Colors brings ideas to life through creative design, printing,
-              corporate gifting, packaging, signage and branded environments. From
-              the smallest detail to the largest installation, we create visual
-              solutions that make businesses stand out.
-            </motion.p>
+            <AnimatedHeroHeadline prefersReducedMotion={prefersReducedMotion} />
 
             {/* Sculptural Pill CTAs */}
             <motion.div
@@ -196,20 +163,24 @@ export const RoyalColorsHomepage: React.FC = () => {
           </motion.div>
         </section>
 
-        {/* Right Interactive 3D Showcase (~48%) */}
+        {/* Right Brand Logo Showcase (~48%) */}
         <section
           id="royal-spectrum-stage"
-          aria-label="THE ROYAL SPECTRUM Interactive 360-degree 3D Service Showcase"
-          className="spectrum-column relative px-4 lg:px-6"
+          aria-label="Royal Colors Brand Identity"
+          className="spectrum-column relative flex items-center justify-center px-4 lg:px-6"
         >
-          <RoyalSpectrumShowcase
-            activeIndex={activeIndex}
-            selectedIndex={selectedIndex}
-            targetRequestVersion={targetRequestVersion}
-            prefersReducedMotion={prefersReducedMotion}
-            onSelectService={handleSelectService}
-            onFrontFaceChange={handleFrontFaceChange}
-            onInspectService={handleInspectService}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute h-[260px] w-[260px] rounded-full blur-[78px] transition-colors duration-700 sm:h-[340px] sm:w-[340px] lg:h-[390px] lg:w-[390px]"
+            style={{ backgroundColor: activeService.aura }}
+          />
+          <Image
+            src="/logo.png"
+            alt="Royal Colors Design & Artwork Services L.L.C. crowned lion logo"
+            width={2871}
+            height={2260}
+            priority
+            className="relative z-10 h-auto w-full max-w-[300px] object-contain mix-blend-multiply sm:max-w-[360px] lg:max-w-[440px]"
           />
         </section>
       </main>

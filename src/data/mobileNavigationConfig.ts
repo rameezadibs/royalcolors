@@ -1,6 +1,7 @@
 import {
   Box,
   Building2,
+  Frame,
   Gift,
   House,
   Layers,
@@ -8,7 +9,6 @@ import {
   Palette,
   Printer,
   Signpost,
-  Sparkles,
   Store,
 } from "lucide-react";
 
@@ -94,7 +94,7 @@ export const SERVICE_ICON_MAP: Record<string, LucideIcon> = {
   packaging: Box,
   signage: Signpost,
   "exhibition-stands-mall-kiosks": Store,
-  "glass-frosting": Sparkles,
+  "glass-frosting": Frame,
   "office-vehicle-branding": Building2,
 };
 
