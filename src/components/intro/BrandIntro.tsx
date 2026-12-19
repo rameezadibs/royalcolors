@@ -2,26 +2,9 @@
 
 import React, { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { motion } from "framer-motion";
+import styles from "./BrandIntro.module.css";
 
 const SESSION_KEY = "rc_intro_seen";
-
-// Exact X right-edges of each letter in "ROYAL COLORS" inside public/logo.png (2871x2260)
-const LETTER_CLIP_X = [
-  444, // R
-  715, // O
-  896, // Y
-  1074, // A
-  1300, // L
-  1625, // C
-  1880, // O
-  2060, // L
-  2305, // O
-  2505, // R
-  2725, // S
-] as const;
-
-const WORDMARK_MIN_X = 144;
-const WORDMARK_WIDTH = 2582;
 
 const OUTLINE_PATHS = [
   // Royal crown silhouette + jewels
@@ -130,9 +113,6 @@ export const BrandIntro: React.FC = () => {
   );
 
   const [isDone, setIsDone] = useState(false);
-  const [letterCount, setLetterCount] = useState(0);
-  const [cursorVisible, setCursorVisible] = useState(false);
-  const [cursorFading, setCursorFading] = useState(false);
   const [bgFading, setBgFading] = useState(false);
   const [logoFading, setLogoFading] = useState(false);
   const finishedRef = useRef(false);
@@ -142,55 +122,30 @@ export const BrandIntro: React.FC = () => {
     finishedRef.current = true;
     try {
       sessionStorage.setItem(SESSION_KEY, "1");
-      document.documentElement.dataset.rcIntro = "skip";
-      window.dispatchEvent(new CustomEvent("rc-intro-complete"));
     } catch {
       // Ignore storage failures in restricted contexts
     }
-    document.body.style.overflow = "";
+    document.documentElement.dataset.rcIntro = "skip";
+    window.dispatchEvent(new CustomEvent("rc-intro-complete"));
     setIsDone(true);
   }, []);
 
   useEffect(() => {
-    if (seenInSession) return;
-
-    if (reducedMotion) {
-      const t1 = window.setTimeout(() => setBgFading(true), 250);
-      const t2 = window.setTimeout(() => setLogoFading(true), 420);
-      const t3 = window.setTimeout(finishIntro, 700);
-      return () => {
-        window.clearTimeout(t1);
-        window.clearTimeout(t2);
-        window.clearTimeout(t3);
-      };
-    }
+    if (isDone || seenInSession) return;
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
     const timers: number[] = [];
 
-    // 1.00s -> 1.95s: Letter-by-letter typewriter reveal of ROYAL COLORS
-    timers.push(window.setTimeout(() => setCursorVisible(true), 960));
-    LETTER_CLIP_X.forEach((_, idx) => {
-      const t = 1000 + idx * 86; // 1.00s .. 1.86s
-      timers.push(window.setTimeout(() => setLetterCount(idx + 1), t));
-    });
-
-    // 2.15s: Fade cursor out after brief blink
-    timers.push(window.setTimeout(() => setCursorFading(true), 2120));
-
-    // 2.45s: Pure white background begins dissolving to reveal mounted homepage
-    timers.push(window.setTimeout(() => setBgFading(true), 2450));
-
-    // 2.75s: Completed logo remains briefly over emerging homepage, then gently fades
-    timers.push(window.setTimeout(() => setLogoFading(true), 2750));
-
-    // 3.22s: Unmount overlay cleanly
-    timers.push(window.setTimeout(finishIntro, 3220));
-
-    // Fail-safe timer so overlay can never permanently block page
-    timers.push(window.setTimeout(finishIntro, 3900));
+    // One sequence: construction, masked wordmark, subtitle, hold, then exit.
+    // Fade the intro artwork before exposing the independent homepage logo.
+    timers.push(window.setTimeout(() => setLogoFading(true), reducedMotion ? 250 : 2900));
+    timers.push(window.setTimeout(() => {
+      document.documentElement.dataset.rcIntro = "reveal";
+      setBgFading(true);
+    }, reducedMotion ? 500 : 3350));
+    timers.push(window.setTimeout(finishIntro, reducedMotion ? 1100 : 3950));
 
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") finishIntro();
@@ -202,20 +157,13 @@ export const BrandIntro: React.FC = () => {
       window.removeEventListener("keydown", handleKey);
       document.body.style.overflow = prevOverflow;
     };
-  }, [finishIntro, reducedMotion, seenInSession]);
+  }, [finishIntro, isDone, reducedMotion, seenInSession]);
 
   if (isDone || seenInSession) return null;
 
-  const effectiveLetterCount = reducedMotion ? LETTER_CLIP_X.length : letterCount;
-  const currentClipX =
-    effectiveLetterCount === 0
-      ? WORDMARK_MIN_X
-      : LETTER_CLIP_X[Math.min(effectiveLetterCount - 1, LETTER_CLIP_X.length - 1)];
-  const cursorLeftPct = ((currentClipX - WORDMARK_MIN_X) / WORDMARK_WIDTH) * 100;
-
   return (
     <div
-      className="rc-intro-root fixed inset-0 z-[70] flex items-center justify-center overflow-hidden select-none"
+      className={`rc-intro-root ${styles.overlay}`}
       role="presentation"
       aria-label="Royal Colors brand introduction"
     >
@@ -226,17 +174,17 @@ export const BrandIntro: React.FC = () => {
         }`}
       />
 
-      {/* Centered Horizontal Brand Composition (55-70% desktop width, max-w-[920px]) */}
+      {/* One responsive composition: stacked on mobile, horizontal on desktop. */}
       <div
-        className={`relative z-10 flex w-[88vw] max-w-[920px] flex-col items-center justify-center gap-5 transition-opacity duration-[450ms] ease-out sm:w-[76vw] md:w-[66vw] md:flex-row md:gap-8 lg:gap-10 ${
+        className={`${styles.composition} relative z-10 transition-opacity duration-[450ms] ease-out ${
           logoFading ? "opacity-0" : "opacity-100"
         }`}
       >
         {/* Left: Progressive Crowned Lion Construction (exact public/logo.png bounds) */}
-        <div className="relative aspect-[1490/1544] w-[46vw] max-w-[240px] shrink-0 sm:w-[34vw] md:w-[33%] md:max-w-[300px]">
+        <div className={styles.lion}>
           <svg
             viewBox="690 113 1490 1544"
-            className="h-full w-full overflow-visible"
+            className="block h-full w-full overflow-hidden"
             aria-label="Royal Colors Crowned Lion"
           >
             <defs>
@@ -356,12 +304,17 @@ export const BrandIntro: React.FC = () => {
         </div>
 
         {/* Right: Reserved Full-Width Wordmark + Subtitle Composition */}
-        <div className="flex w-full flex-1 flex-col items-center md:items-start">
-          {/* Original ROYAL COLORS Wordmark isolated & revealed letter-by-letter */}
-          <div className="relative aspect-[2582/310] w-full max-w-[560px]">
+        <div className={styles.lettering}>
+          {/* Original wordmark stays stationary beneath a left-to-right mask. */}
+          <motion.div
+            className={styles.wordmark}
+            initial={{ clipPath: reducedMotion ? "inset(0 0% 0 0)" : "inset(0 100% 0 0)" }}
+            animate={{ clipPath: "inset(0 0% 0 0)" }}
+            transition={reducedMotion ? { duration: 0 } : { delay: 1.5, duration: 0.8, ease: "linear" }}
+          >
             <svg
               viewBox="144 1728 2582 310"
-              className="h-full w-full overflow-visible"
+              className="block h-full w-full overflow-hidden"
               aria-label="ROYAL COLORS"
             >
               <defs>
@@ -370,19 +323,19 @@ export const BrandIntro: React.FC = () => {
                   <rect
                     x="144"
                     y="1728"
-                    width={Math.max(0, currentClipX - 144)}
+                    width="2582"
                     height="287"
                   />
                   <rect
                     x="144"
                     y="2015"
-                    width={Math.max(0, Math.min(currentClipX, 688) - 144)}
+                    width="544"
                     height="23"
                   />
                   <rect
                     x="2470"
                     y="2015"
-                    width={Math.max(0, currentClipX - 2470)}
+                    width="256"
                     height="23"
                   />
                 </clipPath>
@@ -399,40 +352,26 @@ export const BrandIntro: React.FC = () => {
               </g>
             </svg>
 
-            {/* Thin Black Typing Cursor tracking revealed letter */}
-            {cursorVisible && !reducedMotion && (
-              <span
-                aria-hidden="true"
-                style={{ left: `${Math.min(cursorLeftPct + 0.6, 100.5)}%` }}
-                className={`absolute top-[12%] h-[68%] w-[2px] bg-[#121212] transition-opacity duration-200 sm:w-[2.5px] ${
-                  cursorFading
-                    ? "opacity-0"
-                    : letterCount >= LETTER_CLIP_X.length
-                    ? "animate-pulse opacity-100"
-                    : "opacity-100"
-                }`}
-              />
-            )}
-          </div>
+          </motion.div>
 
           {/* Official Subtitle: DESIGN & ARTWORK SERVICES L.L.C. */}
           <motion.div
             initial={
               reducedMotion
-                ? { opacity: 1, y: 0 }
-                : { opacity: 0, y: 10, clipPath: "inset(0 0 100% 0)" }
+                ? { opacity: 1 }
+                : { opacity: 0 }
             }
-            animate={{ opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }}
+            animate={{ opacity: 1 }}
             transition={
               reducedMotion
                 ? { duration: 0 }
-                : { delay: 1.75, duration: 0.4, ease: [0.22, 1, 0.36, 1] }
+                : { delay: 2.3, duration: 0.3, ease: "easeOut" }
             }
-            className="mt-1.5 aspect-[1780/116] w-[72%] max-w-[395px] md:ml-[18%]"
+            className={styles.subtitle}
           >
             <svg
               viewBox="690 2032 1780 116"
-              className="h-full w-full"
+              className="block h-full w-full overflow-hidden"
               aria-label="Design & Artwork Services L.L.C."
             >
               <image

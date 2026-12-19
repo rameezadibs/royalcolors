@@ -15,6 +15,7 @@ import { DrawerMode, HomepageDrawer } from "./HomepageDrawer";
 import { SignatureBottomBar } from "./SignatureBottomBar";
 import { FloatingWhatsAppButton } from "./FloatingWhatsAppButton";
 import { MobileBottomNav } from "../mobile/MobileBottomNav";
+import styles from "./HeroBrand.module.css";
 
 export const RoyalColorsHomepage: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -90,7 +91,7 @@ export const RoyalColorsHomepage: React.FC = () => {
       className="homepage-shell relative min-h-dvh w-full bg-[#FAFAF8] pb-[calc(96px+env(safe-area-inset-bottom))] text-[#121212] md:pb-0"
     >
       {/* Dynamic Studio Background */}
-      <StudioBackground activeService={activeService} />
+      <StudioBackground />
 
       {/* Minimal Header */}
       <HomeHeader
@@ -163,24 +164,37 @@ export const RoyalColorsHomepage: React.FC = () => {
           </motion.div>
         </section>
 
-        {/* Right Brand Logo Showcase (~48%) */}
+        {/* Right Brand Logo Showcase (~48% on desktop, centered above headline on mobile) */}
         <section
           id="royal-spectrum-stage"
           aria-label="Royal Colors Brand Identity"
-          className="spectrum-column relative flex items-center justify-center px-4 lg:px-6"
+          className={styles.column}
         >
+          {/* Centered Soft Radial Glow + Subtle Circular Decorative Outlines */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute h-[260px] w-[260px] rounded-full blur-[78px] transition-colors duration-700 sm:h-[340px] sm:w-[340px] lg:h-[390px] lg:w-[390px]"
-            style={{ backgroundColor: activeService.aura }}
-          />
+            className={styles.decoration}
+          >
+            <div
+              className={styles.ambient}
+              style={{ backgroundColor: activeService.auraSoft }}
+            />
+            <div
+              className={styles.glow}
+              style={{ backgroundColor: activeService.aura }}
+            />
+            <div className={styles.outerRing} />
+            <div className={styles.innerRing} />
+          </div>
+
           <Image
             src="/logo.png"
             alt="Royal Colors Design & Artwork Services L.L.C. crowned lion logo"
             width={2871}
             height={2260}
-            priority
-            className="relative z-10 h-auto w-full max-w-[300px] object-contain mix-blend-multiply sm:max-w-[360px] lg:max-w-[440px]"
+            preload
+            sizes="(min-width: 1440px) 623px, (min-width: 1024px) 45.6vw, (min-width: 640px) 534px, (min-width: 400px) 378px, 94.5vw"
+            className={styles.logo}
           />
         </section>
       </main>

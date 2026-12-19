@@ -57,15 +57,8 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
       ? MOBILE_DIVISIONS.find((d) => d.id === openDivisionId) ?? null
       : null;
 
-  const handleTabPress = (divisionId: MobileDivisionId) => {
-    if (divisionId === "home") {
-      setOpenDivisionId(null);
-      setIsHomeSelected(true);
-      onGoHome();
-      return;
-    }
-    setIsHomeSelected(false);
-    setOpenDivisionId((prev) => (prev === divisionId ? null : divisionId));
+  const handleTabPress = () => {
+    // Bottom tabs are intentionally non-functional for now
   };
 
   const handleSelectServiceFromSheet = (serviceIndex: number) => {
@@ -127,7 +120,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
               <button
                 key={tab.id}
                 type="button"
-                onClick={() => handleTabPress(tab.id)}
+                onClick={handleTabPress}
                 aria-current={isActive && tab.id === "home" ? "page" : undefined}
                 aria-expanded={isSheetTrigger ? isExpanded : undefined}
                 aria-haspopup={isSheetTrigger ? "dialog" : undefined}

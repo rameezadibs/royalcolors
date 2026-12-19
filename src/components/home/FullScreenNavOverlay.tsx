@@ -60,10 +60,10 @@ export const FullScreenNavOverlay: React.FC<FullScreenNavOverlayProps> = ({
       aria-modal="true"
       aria-hidden={!isOpen}
       aria-label="Royal Colors full-screen navigation"
-      className={`fixed inset-0 z-[60] flex flex-col justify-between overflow-y-auto bg-[#121212] text-[#FAFAF8] transition-opacity duration-150 ease-out [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+      className={`fixed inset-0 z-[60] flex flex-col justify-between overflow-y-auto bg-[#121212] text-[#FAFAF8] transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
         isOpen
-          ? "pointer-events-auto visible opacity-100"
-          : "pointer-events-none invisible opacity-0"
+          ? "pointer-events-auto translate-y-0 opacity-100"
+          : "pointer-events-none -translate-y-3 opacity-0"
       }`}
     >
       {/* Subtle top colour line inspired by the original logo */}
@@ -110,7 +110,11 @@ export const FullScreenNavOverlay: React.FC<FullScreenNavOverlayProps> = ({
       </div>
 
       {/* Center Grid: Oversized Navigation + 8 Services Directory */}
-      <div className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 gap-8 px-5 py-6 sm:px-10 lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-10">
+      <div
+        className={`relative z-10 mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 gap-8 px-5 py-6 transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-10 lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-10 ${
+          isOpen ? "translate-y-0 opacity-100 delay-75" : "translate-y-4 opacity-0"
+        }`}
+      >
         <nav aria-label="Full screen navigation" className="lg:col-span-6">
           <p className="mb-4 text-[11px] font-semibold tracking-[0.22em] text-[#FAFAF8]/45 uppercase">
             Studio Navigation

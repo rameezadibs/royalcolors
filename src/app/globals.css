@@ -85,3 +85,9 @@ body {
 html[data-rc-intro="skip"] .rc-intro-root {
   display: none !important;
 }
+
+/* Keep every homepage layer hidden until the intro artwork has faded away. */
+html:not([data-rc-intro="skip"]):not([data-rc-intro="reveal"]) .homepage-shell {
+  visibility: hidden;
+  pointer-events: none;
+}

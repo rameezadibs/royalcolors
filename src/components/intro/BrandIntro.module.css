@@ -1,0 +1,76 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  overflow: hidden;
+  user-select: none;
+}
+
+.composition {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 84%;
+  max-width: 340px;
+  gap: 10px;
+}
+
+.lion {
+  width: 58%;
+  aspect-ratio: 1490 / 1544;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.lettering {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.wordmark {
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 2582 / 310;
+}
+
+.subtitle {
+  width: 85%;
+  max-width: 395px;
+  margin-top: 6px;
+  aspect-ratio: 1780 / 116;
+}
+
+/* Retain the existing horizontal desktop composition. */
+@media (min-width: 1024px) {
+  .composition {
+    width: 66vw;
+    max-width: 920px;
+    flex-direction: row;
+    gap: 40px;
+  }
+
+  .lion {
+    width: 33%;
+    max-width: 300px;
+  }
+
+  .lettering {
+    flex: 1;
+    align-items: flex-start;
+  }
+
+  .subtitle {
+    width: 72%;
+    margin-left: 18%;
+  }
+}

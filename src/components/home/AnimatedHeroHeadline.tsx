@@ -2,18 +2,17 @@
 
 import React, { useEffect, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Pause, Play } from "lucide-react";
 
 const HEADLINE_PHRASES = [
-  "Creative Possibilities.",
-  "Distinctive Designs.",
-  "Exceptional Printing.",
-  "Powerful Branding.",
-  "Remarkable Experiences.",
-  "Innovative Solutions.",
+  "Creative Excellence",
+  "Limitless Creativity",
+  "Distinctive Designs",
+  "Powerful Branding",
+  "Exceptional Printing",
+  "Endless Possibilities",
 ] as const;
 
-const LONGEST_PHRASE = "Remarkable Experiences.";
+const LONGEST_PHRASE = "Endless Possibilities";
 const HOLD_DURATION_MS = 3000;
 
 interface AnimatedHeroHeadlineProps {
@@ -24,7 +23,6 @@ export const AnimatedHeroHeadline: React.FC<AnimatedHeroHeadlineProps> = ({
   prefersReducedMotion,
 }) => {
   const [phraseIndex, setPhraseIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
 
   const introFinished = useSyncExternalStore(
     (onStoreChange) => {
@@ -46,7 +44,7 @@ export const AnimatedHeroHeadline: React.FC<AnimatedHeroHeadlineProps> = ({
   );
 
   useEffect(() => {
-    if (!introFinished || prefersReducedMotion || isPaused || isTabHidden) {
+    if (!introFinished || prefersReducedMotion || isTabHidden) {
       return;
     }
 
@@ -55,7 +53,7 @@ export const AnimatedHeroHeadline: React.FC<AnimatedHeroHeadlineProps> = ({
     }, HOLD_DURATION_MS);
 
     return () => window.clearInterval(timer);
-  }, [introFinished, prefersReducedMotion, isPaused, isTabHidden]);
+  }, [introFinished, prefersReducedMotion, isTabHidden]);
 
   const activePhrase = prefersReducedMotion
     ? HEADLINE_PHRASES[0]
@@ -63,34 +61,16 @@ export const AnimatedHeroHeadline: React.FC<AnimatedHeroHeadlineProps> = ({
 
   return (
     <div className="space-y-3 xl:space-y-4">
-      {/* Editorial Eyebrow + Accessible Pause Control */}
+      {/* Editorial Eyebrow */}
       <div className="flex items-center justify-between gap-3">
         <p className="font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium tracking-[0.18em] text-[#52525B] uppercase sm:text-xs">
           UAE&apos;S CREATIVE DESIGN &amp; PRODUCTION PARTNER
         </p>
-
-        {!prefersReducedMotion && (
-          <button
-            type="button"
-            onClick={() => setIsPaused((prev) => !prev)}
-            aria-label={
-              isPaused ? "Resume headline animation" : "Pause headline animation"
-            }
-            title={isPaused ? "Resume headline" : "Pause headline"}
-            className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#121212]/12 text-[#121212]/55 transition-colors hover:border-[#121212]/35 hover:text-[#121212]"
-          >
-            {isPaused ? (
-              <Play className="h-2.5 w-2.5" />
-            ) : (
-              <Pause className="h-2.5 w-2.5" />
-            )}
-          </button>
-        )}
       </div>
 
       {/* Single Semantic H1 (server-rendered & stable for SEO/screen readers) */}
-      <h1 className="font-[family-name:var(--font-space-grotesk)] text-[clamp(2.15rem,4.2vw,4.15rem)] font-semibold leading-[1.06] tracking-[-0.035em] text-[#121212]">
-        <span className="sr-only">Creative Possibilities. Made Real.</span>
+      <h1 className="font-[family-name:var(--font-space-grotesk)] text-[clamp(2.15rem,4.2vw,4.15rem)] font-medium leading-[1.06] tracking-[-0.035em] text-[#121212]">
+        <span className="sr-only">Creative Excellence Beyond Ordinary!</span>
 
         {/* Clipped Vertical Carousel Line 1 (zero layout shift via invisible spacer) */}
         <span
@@ -124,8 +104,8 @@ export const AnimatedHeroHeadline: React.FC<AnimatedHeroHeadlineProps> = ({
         </span>
 
         {/* Permanent Stationary Line 2 */}
-        <span aria-hidden="true" className="mt-0.5 block text-[#E52B38]">
-          Made Real.
+        <span aria-hidden="true" className="mt-1.5 block text-[#E52B38]">
+          Beyond Ordinary!
         </span>
       </h1>
 

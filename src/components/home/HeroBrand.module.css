@@ -1,0 +1,86 @@
+.column {
+  /* Artwork occupies 2582 of the original image's 2871 pixels in width.
+     Compensate for that empty border without cropping or transforming it. */
+  --artwork-fraction: 0.899338;
+  --artwork-width: 85%;
+  --artwork-max: 340px;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  order: -1;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+}
+
+.logo {
+  position: relative;
+  grid-area: 1 / 1;
+  width: min(calc(var(--artwork-width) / var(--artwork-fraction)), calc(var(--artwork-max) / var(--artwork-fraction)));
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.decoration {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.decoration > div {
+  grid-area: 1 / 1;
+  border-radius: 50%;
+  aspect-ratio: 1;
+}
+
+.ambient {
+  width: 100%;
+  filter: blur(130px);
+  transition: background-color 700ms;
+}
+
+.glow {
+  width: 85%;
+  max-width: 640px;
+  filter: blur(84px);
+  transition: background-color 700ms;
+}
+
+.outerRing {
+  width: 90%;
+  max-width: 720px;
+  border: 1px solid rgb(18 18 18 / 5%);
+}
+
+.innerRing {
+  width: 74%;
+  max-width: 590px;
+  border: 1px dashed rgb(18 18 18 / 6%);
+}
+
+@media (min-width: 640px) {
+  .column {
+    --artwork-width: 76%;
+    --artwork-max: 480px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .column {
+    --artwork-width: 82%;
+    --artwork-max: 560px;
+    order: 1;
+  }
+}
+
+@media (min-width: 1536px) {
+  .column {
+    --artwork-width: 80%;
+  }
+}

@@ -1,15 +1,7 @@
 "use client";
 
 import React from "react";
-import { RoyalService } from "@/data/services";
-
-interface StudioBackgroundProps {
-  activeService: RoyalService;
-}
-
-export const StudioBackground: React.FC<StudioBackgroundProps> = ({
-  activeService,
-}) => {
+export const StudioBackground: React.FC = () => {
   return (
     <div
       aria-hidden="true"
@@ -17,12 +9,6 @@ export const StudioBackground: React.FC<StudioBackgroundProps> = ({
     >
       <div className="studio-paper-bg absolute inset-0" />
       <div className="studio-grain absolute inset-0" />
-
-      {/* Controlled ambient wash behind THE ROYAL SPECTRUM */}
-      <div
-        className="absolute right-[-6%] top-[6%] h-[82vh] w-[54vw] rounded-full blur-[130px] transition-colors duration-700"
-        style={{ backgroundColor: activeService.auraSoft }}
-      />
 
       {/* Abstract lion-mane contour curves */}
       <svg
